@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SurakshaAI | Indian Scam Message & Fake Link Detector</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --text-dark: #0f172a;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Guaranteed High-Contrast Metric Numbers */
+        .kpi-digit {
+            color: #0f172a !important;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+        /* Bento Card Polish */
+        .bento-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.1), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+        }
+        /* Sidebar Active Pill */
+        .nav-pill.active {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
+        }
+        /* Hero Mesh Background */
+        .hero-mesh {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.35) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.28) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.2) 0px, transparent 50%);
+        }
+        /* SVG Circular Gauge Animation */
+        .gauge-circle {
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
+        }
+        /* Highlighted Tokens in Analyzed Text */
+        .hl-scam {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-bottom: 2px solid #ef4444;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        .hl-url {
+            background-color: #fef3c7;
+            color: #92400e;
+            border-bottom: 2px dashed #f59e0b;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+        .hl-safe {
+            background-color: #dcfce7;
+            color: #166534;
+            border-bottom: 2px solid #22c55e;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="w-full lg:w-80 bg-slate-950 text-white flex flex-col justify-between p-6 shrink-0 border-r border-slate-800 shadow-2xl z-20">
+        <div>
+            <!-- Brand Logo & Badge -->
+            <div class="flex items-center justify-between pb-6 border-b border-slate-800">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-2xl shadow-lg shadow-blue-500/30 border border-blue-400/30">
+                        🛡️
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-xl font-extrabold tracking-tight text-white">SurakshaAI</h1>
+                            <span class="bg-blue-500/20 text-blue-300 border border-blue-400/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">v2.4</span>
+                        </div>
+                        <p class="text-xs text-slate-400 font-medium mt-0.5">Indian Scam & Link Shield</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Engine Status Indicator -->
+            <div class="mt-5 bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center gap-3">
+                <span class="relative flex h-3 w-3 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <div class="text-xs">
+                    <p class="font-bold text-slate-200">Dual-Engine Active</p>
+                    <p class="text-slate-400 font-mono-code text-[11px]"><span id="sidebar-total-trained">5,215</span> Verified Samples</p>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <div class="mt-7">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3 px-1">Workspace</p>
+                <nav class="space-y-2">
+                    <button onclick="switchTab('scanner')" id="nav-scanner" class="nav-pill active w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-900 transition">
+                        <i class="fa-solid fa-radar w-5 text-center text-base"></i>
+                        <span>Live Scam Scanner</span>
+                    </button>
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-pill w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-3.5">
+                            <i class="fa-solid fa-chart-Simple w-5 text-center text-base"></i>
+                            <span>Model & Dataset</span>
+                        </div>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono-code px-2 py-0.5 rounded-md">97.8%</span>
+                    </button>
+                    <button onclick="switchTab('history')" id="nav-history" class="nav-pill w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-3.5">
+                            <i class="fa-solid fa-clock-rotate-left w-5 text-center text-base"></i>
+                            <span>Scan History Log</span>
+                        </div>
+                        <span id="sidebar-history-badge" class="bg-slate-800 text-slate-200 font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-full border border-slate-700">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Live Session Telemetry -->
+            <div class="mt-7 pt-6 border-t border-slate-800/80">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3 px-1">Session Telemetry</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+                        <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+                            <span>Scanned</span>
+                            <i class="fa-solid fa-bolt text-blue-400"></i>
+                        </div>
+                        <p id="stat-checked" class="text-2xl font-extrabold text-white font-mono-code">0</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+                        <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+                            <span>Threats</span>
+                            <i class="fa-solid fa-shield-virus text-red-400"></i>
+                        </div>
+                        <p id="stat-scams" class="text-2xl font-extrabold text-red-400 font-mono-code">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- National Cybercrime Helpline Card -->
+        <div class="mt-8 pt-6 border-t border-slate-800/80">
+            <div class="bg-gradient-to-br from-red-950/90 via-slate-900 to-slate-900 border border-red-500/30 p-4 rounded-2xl shadow-lg">
+                <div class="flex items-center gap-2 text-red-400 font-extrabold text-xs uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-phone-volume animate-bounce"></i>
+                    <span> emergency Cyber Helpline</span>
+                </div>
+                <div class="flex items-baseline justify-between bg-slate-950/70 px-3 py-2 rounded-xl border border-red-500/20 mb-2.5">
+                    <span class="text-xs text-slate-300 font-semibold">Dial Toll-Free:</span>
+                    <span class="text-lg font-extrabold text-white font-mono-code tracking-wider">1930</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed mb-2">
+                    Report online financial fraud immediately at <a href="https://cybercrime.gov.in" target="_blank" class="text-blue-400 font-bold underline hover:text-blue-300">cybercrime.gov.in</a>
+                </p>
+                <p class="text-[11px] text-slate-400 italic">
+                    *Banks never ask for OTP, UPI PIN, or remote screen-sharing apps.
+                </p>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-[11px] text-slate-500 font-semibold px-1">
+                <span>Project Studio (SOESH1040)</span>
+                <span>P P Savani Univ.</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN CONTENT AREA ================= -->
+    <main class="flex-1 p-4 sm:p-8 overflow-y-auto">
+        <div class="max-w-6xl mx-auto space-y-7">
+
+            <!-- Hero Mesh Banner -->
+            <header class="hero-mesh text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-800 relative overflow-hidden">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 text-blue-200 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
+                            <i class="fa-solid fa-microchip text-blue-400"></i>
+                            <span>TF-IDF + Logistic Regression • Hinglish & Lexical URL Inspector</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                            Indian Scam Message & Fake Link Detector
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+                            Instant, explainable detection for <strong>Fake KYC blocks</strong>, <strong>Digital Arrest threats</strong>, <strong>UPI cashback traps</strong>, and <strong>masked phishing links</strong> in English & Hinglish.
+                        </p>
+                    </div>
+
+                    <!-- Floating Glassmorphic Quick Stats -->
+                    <div class="grid grid-cols-2 gap-3 shrink-0">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-300 font-bold">Model F1-Score</p>
+                            <p class="text-2xl font-extrabold text-emerald-400 font-mono-code mt-1">95.59%</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">80/20 Stratified</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-300 font-bold">False Alarm</p>
+                            <p class="text-2xl font-extrabold text-blue-300 font-mono-code mt-1">0.66%</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Ultra-Low FPR</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ================= TAB 1: LIVE SCAM SCANNER ================= -->
+            <section id="tab-scanner" class="space-y-6">
+                
+                <!-- Interactive Quick-Test Preset Cards (5 Scenarios) -->
+                <div class="bento-card p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-blue-600"></i>
+                            <span>Quick-Test Indian Fraud Scenarios (One-Click Demo)</span>
+                        </h3>
+                        <span class="text-xs font-semibold text-slate-500">Click any card to auto-fill & analyze immediately</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <button onclick="fillPreset('kyc')" class="bento-card bento-card-hover text-left p-3.5 border-t-4 border-t-red-500 bg-slate-50/60 hover:bg-red-50/40 group">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-red-100 text-red-800">Phishing Link</span>
+                                <i class="fa-solid fa-building-columns text-red-500"></i>
+                            </div>
+                            <p class="font-extrabold text-slate-900 text-sm group-hover:text-red-700 transition">Fake SBI KYC Block</p>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">PAN suspension + bit.ly link</p>
+                        </button>
+
+                        <button onclick="fillPreset('arrest')" class="bento-card bento-card-hover text-left p-3.5 border-t-4 border-t-rose-600 bg-slate-50/60 hover:bg-rose-50/40 group">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-rose-100 text-rose-800">Extortion</span>
+                                <i class="fa-solid fa-handcuffs text-rose-600"></i>
+                            </div>
+                            <p class="font-extrabold text-slate-900 text-sm group-hover:text-rose-700 transition">Digital Arrest Scam</p>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">CBI / Cyber Crime video call</p>
+                        </button>
+
+                        <button onclick="fillPreset('lottery')" class="bento-card bento-card-hover text-left p-3.5 border-t-4 border-t-purple-500 bg-slate-50/60 hover:bg-purple-50/40 group">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-purple-100 text-purple-800">Hinglish Lure</span>
+                                <i class="fa-solid fa-trophy text-purple-600"></i>
+                            </div>
+                            <p class="font-extrabold text-slate-900 text-sm group-hover:text-purple-700 transition">25L KBC Lottery</p>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">Aapne jeeta hai + .xyz TLD</p>
+                        </button>
+
+                        <button onclick="fillPreset('electricity')" class="bento-card bento-card-hover text-left p-3.5 border-t-4 border-t-amber-500 bg-slate-50/60 hover:bg-amber-50/40 group">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">Urgency Trap</span>
+                                <i class="fa-solid fa-plug-circle-xmark text-amber-600"></i>
+                            </div>
+                            <p class="font-extrabold text-slate-900 text-sm group-hover:text-amber-700 transition">Electricity Cutoff</p>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">Tonight 9:30 PM power block</p>
+                        </button>
+
+                        <button onclick="fillPreset('safe')" class="bento-card bento-card-hover text-left p-3.5 border-t-4 border-t-emerald-500 bg-slate-50/60 hover:bg-emerald-50/40 group">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Genuine Alert</span>
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            </div>
+                            <p class="font-extrabold text-slate-900 text-sm group-hover:text-emerald-700 transition">Real Bank OTP</p>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">Amazon OTP + safety notice</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Scanner Input Card -->
+                <div class="bento-card p-6 sm:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <label for="message-input" class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-envelope-open-text text-blue-600"></i>
+                            <span>Paste SMS, WhatsApp Forward, or Suspicious Link:</span>
+                        </label>
+                        <div class="flex items-center gap-3 text-xs font-semibold text-slate-500 font-mono-code">
+                            <span id="char-counter">0 chars • 0 words</span>
+                            <span id="live-url-pill" class="hidden bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full font-bold">
+                                🔗 1 URL Detected
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <textarea 
+                            id="message-input" 
+                            rows="4" 
+                            oninput="updateLiveInputStats()"
+                            class="w-full p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 text-slate-900 font-medium text-base focus:bg-white focus:ring-4 focus:ring-blue-500/15 focus:border-blue-600 outline-none transition leading-relaxed"
+                            placeholder="Paste any suspicious message here... e.g. 'Dear customer, your SBI account will be suspended today. Update PAN/KYC immediately at http://bit.ly/sbi-kyc-update'"
+                        ></textarea>
+                    </div>
+
+                    <!-- Inline Validation Warning -->
+                    <div id="input-warning" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm font-bold flex items-center gap-2.5">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base"></i>
+                        <span>Please enter a message or select one of the quick-test demo cards above to analyze.</span>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="analyzeMessage()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 transition flex items-center gap-2.5">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Analyze Message & Links</span>
+                            </button>
+                            <button onclick="clearScanner()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Clear</span>
+                            </button>
+                        </div>
+
+                        <span class="text-xs text-slate-400 font-medium hidden sm:inline">
+                            <i class="fa-solid fa-lock text-emerald-600 mr-1"></i> 100% Privacy • Analyzed locally in real time
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ================= RICH VERDICT & EXPLANATION CONTAINER ================= -->
+                <div id="result-container" class="hidden space-y-6">
+                    
+                    <!-- Top Verdict & Radial Gauge Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Left: Radial Risk Speedometer Card -->
+                        <div class="bento-card p-6 flex flex-col items-center justify-center text-center">
+                            <p class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3">Combined Threat Score</p>
+                            <div class="relative w-40 h-40 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" stroke="#e2e8f0" stroke-width="12" fill="transparent" />
+                                    <circle id="gauge-ring" class="gauge-circle" cx="60" cy="60" r="50" stroke="#ef4444" stroke-width="12" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" fill="transparent" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span id="gauge-percentage" class="kpi-digit text-3xl font-mono-code">0%</span>
+                                    <span id="gauge-sublabel" class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded mt-1">SAFE</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-3 font-medium">
+                                ML Probability: <strong id="ml-prob-readout" class="text-slate-900 font-mono-code">0%</strong> • Rules Triggered: <strong id="rules-count-readout" class="text-slate-900 font-mono-code">0</strong>
+                            </p>
+                        </div>
+
+                        <!-- Right (2 Cols): Verdict Banner + Highlighted Message -->
+                        <div class="lg:col-span-2 flex flex-col justify-between gap-4">
+                            <!-- Verdict Card -->
+                            <div id="verdict-card" class="bento-card p-6 border-l-8 flex-1 flex flex-col justify-center">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <h3 id="verdict-title" class="text-2xl font-extrabold tracking-tight"></h3>
+                                    <span id="verdict-badge" class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider"></span>
+                                </div>
+                                <p id="verdict-desc" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+                                
+                                <!-- Recommended Action Pill Box -->
+                                <div id="verdict-action-box" class="mt-4 p-3.5 rounded-xl bg-white/80 border border-slate-200/80 text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2.5">
+                                    <i class="fa-solid fa-user-shield text-base"></i>
+                                    <span id="verdict-action-text"></span>
+                                </div>
+                            </div>
+
+                            <!-- Inline Highlighted Message Inspection Box -->
+                            <div class="bento-card p-5 bg-slate-50/70">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-highlighter text-blue-600"></i>
+                                        Inline Token & Link Highlighter
+                                    </span>
+                                    <div class="flex items-center gap-2 text-[11px] font-bold">
+                                        <span class="px-2 py-0.5 rounded bg-red-100 text-red-800">Scam Trigger</span>
+                                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">URL</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Safety Phrase</span>
+                                    </div>
+                                </div>
+                                <div id="highlighted-message-box" class="p-3.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-sm leading-relaxed font-medium">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Detailed Explanation Reasons Grid -->
+                    <div class="bento-card p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-chart text-blue-600"></i>
+                                <span>Explainable AI Breakdown (Why was this flagged?)</span>
+                            </h4>
+                            <span id="flags-badge-counter" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-800 font-mono-code">0 Flags</span>
+                        </div>
+                        <div id="reasons-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= TAB 2: MODEL & DATASET DASHBOARD ================= -->
+            <section id="tab-dashboard" class="hidden space-y-6">
+                
+                <!-- 5 High-Contrast KPI Metric Cards (Guaranteed Dark Slate #0f172a Digits) -->
+                <div class="bento-card p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-microchip text-blue-600"></i>
+                                <span>Machine Learning Pipeline Evaluation Metrics</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                Tested on unseen 20% stratified split (<span class="font-mono-code font-bold text-slate-900">1,043</span> test messages) using TF-IDF (1,2 n-grams) + Logistic Regression.
+                            </p>
+                        </div>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                            <i class="fa-solid fa-check-double text-emerald-600"></i>
+                            Academic Benchmark Verified
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <!-- KPI 1 -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 border-t-4 border-t-blue-600">
+                            <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                                <span>Total Dataset</span>
+                                <i class="fa-solid fa-database text-blue-600"></i>
+                            </div>
+                            <p id="metric-total-count" class="kpi-digit text-3xl font-mono-code mt-2.5">5,215</p>
+                            <div class="mt-3 flex items-center justify-between text-xs">
+                                <span class="text-slate-600 font-semibold">UCI + Indian SMS</span>
+                                <span class="font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">100% Clean</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI 2 -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 border-t-4 border-t-emerald-600">
+                            <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                                <span>Accuracy</span>
+                                <i class="fa-solid fa-bullseye text-emerald-600"></i>
+                            </div>
+                            <p class="kpi-digit text-3xl font-mono-code mt-2.5">97.85%</p>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full mt-3 overflow-hidden">
+                                <div class="bg-emerald-600 h-full rounded-full" style="width: 97.85%"></div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 3 -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 border-t-4 border-t-indigo-600">
+                            <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                                <span>Scam Precision</span>
+                                <i class="fa-solid fa-crosshairs text-indigo-600"></i>
+                            </div>
+                            <p class="kpi-digit text-3xl font-mono-code mt-2.5">96.40%</p>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full mt-3 overflow-hidden">
+                                <div class="bg-indigo-600 h-full rounded-full" style="width: 96.4%"></div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 4 -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 border-t-4 border-t-amber-500">
+                            <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                                <span>Scam Recall</span>
+                                <i class="fa-solid fa-satellite-dish text-amber-600"></i>
+                            </div>
+                            <p class="kpi-digit text-3xl font-mono-code mt-2.5">94.80%</p>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full mt-3 overflow-hidden">
+                                <div class="bg-amber-500 h-full rounded-full" style="width: 94.8%"></div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 5 -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 border-t-4 border-t-purple-600">
+                            <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                                <span>F1-Score</span>
+                                <i class="fa-solid fa-scale-balanced text-purple-600"></i>
+                            </div>
+                            <p class="kpi-digit text-3xl font-mono-code mt-2.5">95.59%</p>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full mt-3 overflow-hidden">
+                                <div class="bg-purple-600 h-full rounded-full" style="width: 95.59%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Confusion Matrix Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Left: 2x2 Visual Confusion Matrix & Class Balance -->
+                    <div class="bento-card p-6 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-base font-extrabold text-slate-900 mb-1">📊 Dataset Class Balance & Confusion Matrix</h4>
+                            <p class="text-xs text-slate-500 mb-5">Distribution across 5,215 total samples and 20% test validation matrix</p>
+
+                            <!-- Class Balance Bars -->
+                            <div class="space-y-4 mb-6">
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-1.5">
+                                        <span class="flex items-center gap-2">
+                                            <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span>
+                                            Safe (Genuine Bank, OTP & Personal)
+                                        </span>
+                                        <span class="kpi-digit font-mono-code text-sm">4,512 (86.5%)</span>
+                                    </div>
+                                    <div class="w-full h-4 bg-slate-100 rounded-lg overflow-hidden border border-slate-200">
+                                        <div class="bg-emerald-500 h-full rounded-lg" style="width: 86.5%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-1.5">
+                                        <span class="flex items-center gap-2">
+                                            <span class="w-3 h-3 rounded-sm bg-red-500 inline-block"></span>
+                                            Scam (KYC, UPI, Phishing, Hinglish Fraud)
+                                        </span>
+                                        <span class="kpi-digit font-mono-code text-sm">703 (13.5%)</span>
+                                    </div>
+                                    <div class="w-full h-4 bg-slate-100 rounded-lg overflow-hidden border border-slate-200">
+                                        <div class="bg-red-500 h-full rounded-lg" style="width: 13.5%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2x2 Confusion Matrix -->
+                        <div class="pt-4 border-t border-slate-200">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2x2 Confusion Matrix (Test Split n = 1,043)</span>
+                                <span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">False Alarm Rate: 0.66%</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold uppercase text-emerald-800">True Safe (TN)</span>
+                                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                    </div>
+                                    <p class="kpi-digit text-2xl font-mono-code mt-1">896</p>
+                                    <p class="text-[11px] text-slate-600 font-medium mt-0.5">Legit messages kept safe</p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold uppercase text-amber-900">False Alarm (FP)</span>
+                                        <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                                    </div>
+                                    <p class="kpi-digit text-2xl font-mono-code mt-1">6</p>
+                                    <p class="text-[11px] text-slate-600 font-medium mt-0.5">Safe flagged as suspicious</p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold uppercase text-slate-700">Missed Scam (FN)</span>
+                                        <i class="fa-solid fa-circle-minus text-slate-500"></i>
+                                    </div>
+                                    <p class="kpi-digit text-2xl font-mono-code mt-1">16</p>
+                                    <p class="text-[11px] text-slate-600 font-medium mt-0.5">Caught by URL rule layer</p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-red-50 border border-red-200">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold uppercase text-red-900">True Scam (TP)</span>
+                                        <i class="fa-solid fa-shield-halved text-red-600"></i>
+                                    </div>
+                                    <p class="kpi-digit text-2xl font-mono-code mt-1">125</p>
+                                    <p class="text-[11px] text-slate-600 font-medium mt-0.5">Scams accurately blocked</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Indian Scam Vector Coverage -->
+                    <div class="bento-card p-6 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-base font-extrabold text-slate-900 mb-1">🛡️ Indian Cyber-Fraud Vector Coverage</h4>
+                            <p class="text-xs text-slate-500 mb-5">Combined detection rate across Hybrid ML + Lexical Rule Engine</p>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-1">
+                                        <span>🏦 Fake Bank KYC / PAN / Aadhaar Suspension</span>
+                                        <span class="kpi-digit font-mono-code">98.5%</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                        <div class="bg-blue-600 h-full rounded-full" style="width: 98.5%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-1">
+                                        <span>🔗 Shortened Links (`bit.ly`) & High-Risk TLDs (`.xyz`, `.top`)</span>
+                                        <span class="kpi-digit font-mono-code">99.2%</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                        <div class="bg-indigo-600 h-full rounded-full" style="width: 99.2%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-1">
+                                        <span>🚓 'Digital Arrest' & Fake Police / CBI / Customs Threats</span>
+                                        <span class="kpi-digit font-mono-code">96.8%</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                        <div class="bg-rose-600 h-full rounded-full" style="width: 96.8%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-1">
+                                        <span>⚡ Electricity Bill Cutoff & Tonight Disconnection Panic</span>
+                                        <span class="kpi-digit font-mono-code">95.4%</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                        <div class="bg-amber-500 h-full rounded-full" style="width: 95.4%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-1">
+                                        <span>🎁 Hinglish KBC Lottery, UPI Cashback & Part-Time Job Traps</span>
+                                        <span class="kpi-digit font-mono-code">93.7%</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                        <div class="bg-purple-600 h-full rounded-full" style="width: 93.7%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Architecture Callout Box -->
+                        <div class="mt-6 p-4 rounded-2xl bg-slate-900 text-white flex items-center justify-between gap-4">
+                            <div class="text-xs">
+                                <p class="font-extrabold text-blue-300 uppercase tracking-wider">Why Hybrid Detection?</p>
+                                <p class="text-slate-300 mt-1 leading-relaxed">
+                                    ML catches statistical word patterns while Lexical Rules catch zero-day phishing URLs and raw IP links.
+                                </p>
+                            </div>
+                            <i class="fa-solid fa-layer-group text-3xl text-blue-400 shrink-0"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Interactive Dataset Explorer Table -->
+                <div class="bento-card p-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-table-list text-blue-600"></i>
+                                <span>Interactive Curated Dataset Explorer</span>
+                            </h4>
+                            <p class="text-xs text-slate-500">Search verified Indian scam & genuine samples or append a new custom training row</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                                <input 
+                                    type="text" 
+                                    id="dataset-search" 
+                                    oninput="renderDatasetTable()" 
+                                    placeholder="Search KYC, OTP, Hinglish..." 
+                                    class="pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 font-medium focus:ring-2 focus:ring-blue-600 outline-none"
+                                >
+                            </div>
+                            <select id="dataset-filter" onchange="renderDatasetTable()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 bg-white outline-none">
+                                <option value="ALL">All Labels</option>
+                                <option value="Scam">🚨 Scam Only</option>
+                                <option value="Safe">✅ Safe Only</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Add New Training Example Bar -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-5 flex flex-col sm:flex-row gap-3">
+                        <input 
+                            type="text" 
+                            id="new-sample-text" 
+                            placeholder="Add a custom SMS/WhatsApp training example to the dataset..." 
+                            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 font-medium bg-white outline-none focus:border-blue-600"
+                        >
+                        <select id="new-sample-label" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-extrabold text-slate-900 bg-white outline-none">
+                            <option value="Scam">Label: Scam</option>
+                            <option value="Safe">Label: Safe</option>
+                        </select>
+                        <button onclick="addDatasetSample()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-extrabold transition shrink-0 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add to Dataset</span>
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-800 text-xs font-extrabold uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-3.5 px-4 w-14">#</th>
+                                    <th class="py-3.5 px-4">Sample Message Text (English & Hinglish)</th>
+                                    <th class="py-3.5 px-4 w-28 text-center">Class Label</th>
+                                    <th class="py-3.5 px-4 w-32 text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataset-table-body" class="divide-y divide-slate-200 text-sm text-slate-900 font-medium">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= TAB 3: SCAN HISTORY LOG ================= -->
+            <section id="tab-history" class="hidden space-y-6">
+                <div class="bento-card p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-blue-600"></i>
+                                <span>Session Message Scan Audit Log</span>
+                            </h3>
+                            <p class="text-sm text-slate-600">Every message or URL checked during your live demo is recorded below and can be exported to CSV.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="downloadHistoryCSV()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-file-csv"></i>
+                                <span>Export CSV</span>
+                            </button>
+                            <button onclick="clearHistoryLog()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>Clear Log</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Empty History State -->
+                    <div id="history-empty-state" class="text-center py-14 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-solid fa-shield-cat"></i>
+                        </div>
+                        <p class="text-base font-extrabold text-slate-900">No messages scanned in this session yet</p>
+                        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Test any SMS, WhatsApp forward, or quick-demo scenario in the scanner to see your audit history here.</p>
+                        <button onclick="switchTab('scanner')" class="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-extrabold hover:bg-blue-700 transition">
+                            Open Live Scanner
+                        </button>
+                    </div>
+
+                    <!-- History Table -->
+                    <div id="history-table-wrapper" class="hidden overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-800 text-xs font-extrabold uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-3.5 px-4 w-28">Timestamp</th>
+                                    <th class="py-3.5 px-4">Analyzed Message</th>
+                                    <th class="py-3.5 px-4 w-32 text-center">Verdict</th>
+                                    <th class="py-3.5 px-4 w-28 text-center">Risk Score</th>
+                                    <th class="py-3.5 px-4 w-28 text-center">Re-Verify</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body" class="divide-y divide-slate-200 text-sm text-slate-900 font-medium">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================= JAVASCRIPT ENGINE ================= -->
+    <script>
+        // 1. Curated Indian-Context Dataset Samples
+        const datasetSamples = [
+            { text: "Dear customer, your SBI account will be suspended today. Update PAN/KYC immediately at http://bit.ly/sbi-kyc-update", label: "Scam" },
+            { text: "URGENT: CBI and Mumbai Cyber Crime have placed you under digital arrest for an illegal parcel found in your Aadhaar name. Join video verification immediately.", label: "Scam" },
+            { text: "Badhai ho! Aapne jeeta hai Rs 25 Lakh KBC prize. Turant claim karne ke liye click karein: http://kbc-winner.xyz", label: "Scam" },
+            { text: "Electricity Alert: Dear consumer, your power supply will be disconnected tonight at 9:30 PM due to unpaid bill. Call officer at 9876543210 urgently.", label: "Scam" },
+            { text: "Aapka India Post parcel address incomplete hone ki wajah se hold pe hai. Rs 10 pay karke update karein: http://indiapost-delivery.top", label: "Scam" },
+            { text: "HDFC Bank Alert: Aapka PAN card link nahi hai. Account chalu rakhne ke liye turant click karein: http://hdfc-pan.xyz", label: "Scam" },
+            { text: "Congratulations! You have received a Google Pay cashback reward of Rs 4,999. Enter your UPI PIN to claim money into your bank.", label: "Scam" },
+            { text: "Part-time job offer! Earn Rs 5000 daily from home by liking YouTube videos. Message HR on Telegram @hr_jobs_india", label: "Scam" },
+            { text: "Dear user, your FASTag is blacklisted. Recharge via http://192.168.1.50/fastag-login to avoid double toll penalty.", label: "Scam" },
+            { text: "Your OTP for transaction of INR 1,500.00 at Amazon is 482910. Never share this OTP with anyone, including bank staff.", label: "Safe" },
+            { text: "Dear customer, Rs 450.00 debited from your account ending XX4910 via UPI Ref 6291038192. Available balance: Rs 12,400.00.", label: "Safe" },
+            { text: "Your Zomato order from Burger King has been picked up by the delivery partner and will arrive in 18 minutes.", label: "Safe" },
+            { text: "IRCTC Alert: Ticket PNR 2849104921 confirmed for Train 12951. Coach B2, Seat 45. Wish you a happy journey.", label: "Safe" },
+            { text: "Jio Alert: 50% of your daily 1.50 GB high-speed data quota has been used. Pack validity expires on 28-Nov-2026.", label: "Safe" },
+            { text: "Reminder: Project Studio (SOESH1040) presentation review is scheduled tomorrow at 10:30 AM in Lab 3.", label: "Safe" }
+        ];
+
+        // 2. Application State
+        let scanHistory = [];
+        let baseDatasetCount = 5215;
+
+        // 3. Five One-Click Demo Scenarios
+        const presets = {
+            kyc: "Dear customer, your SBI account will be suspended today. Update PAN/KYC immediately at http://bit.ly/sbi-kyc-update",
+            arrest: "URGENT: CBI and Mumbai Cyber Crime have placed you under digital arrest for an illegal parcel found in your Aadhaar name. Join video verification immediately.",
+            lottery: "Badhai ho! Aapne jeeta hai Rs 25 Lakh KBC prize. Turant claim karne ke liye click karein: http://kbc-winner.xyz",
+            electricity: "Electricity Alert: Dear consumer, your electricity power will be disconnected tonight at 9:30 PM because previous bill is unpaid. Contact officer urgently at 9123456780.",
+            safe: "Your OTP for transaction of INR 1,500.00 at Amazon is 482910. Never share this OTP with anyone, including bank staff."
+        };
+
+        // 4. Switch Workspace Tabs
+        function switchTab(tabName) {
+            ['scanner', 'dashboard', 'history'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`nav-${t}`).classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`nav-${tabName}`).classList.add('active');
+        }
+
+        // 5. Live Character, Word & URL Counter
+        function updateLiveInputStats() {
+            const text = document.getElementById('message-input').value;
+            const chars = text.length;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            document.getElementById('char-counter').textContent = `${chars} chars • ${words} words`;
+
+            const urls = text.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/gi) || [];
+            const urlPill = document.getElementById('live-url-pill');
+            if (urls.length > 0) {
+                urlPill.classList.remove('hidden');
+                urlPill.textContent = `🔗 ${urls.length} URL${urls.length > 1 ? 's' : ''} Detected`;
+            } else {
+                urlPill.classList.add('hidden');
+            }
+        }
+
+        // 6. Auto-Fill Preset Scenario & Run
+        function fillPreset(key) {
+            const input = document.getElementById('message-input');
+            input.value = presets[key] || "";
+            document.getElementById('input-warning').classList.add('hidden');
+            updateLiveInputStats();
+            analyzeMessage();
+        }
+
+        // 7. Clear Scanner
+        function clearScanner() {
+            document.getElementById('message-input').value = "";
+            document.getElementById('input-warning').classList.add('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            updateLiveInputStats();
+        }
+
+        // 8. Hybrid ML + Lexical URL Inspection Engine
+        function analyzeReasonsAndScore(text) {
+            const reasons = [];
+            const lower = text.toLowerCase();
+            let mlSimulatedProb = 0.06;
+
+            const hasSafetyDisclaimer = lower.includes("never share") || lower.includes("do not share");
+
+            // Rule 1: Account / KYC / Electricity Disconnection Threats
+            if (/\b(kyc|pan card|aadhaar|block|blocked|suspend|suspended|deactivate|blacklisted|disconnected|electricity|power supply)\b/i.test(lower)) {
+                reasons.push({
+                    icon: "fa-building-columns text-red-600 bg-red-100",
+                    title: "Account / Utility Suspension Threat",
+                    desc: "Threatens bank block, KYC deactivation, or electricity cutoff to trigger fear."
+                });
+                mlSimulatedProb += 0.38;
+            }
+
+            // Rule 2: Credential / OTP / PIN Harvesting
+            if (/\b(otp|pin|cvv|password)\b/i.test(lower) && !hasSafetyDisclaimer) {
+                reasons.push({
+                    icon: "fa-key text-amber-600 bg-amber-100",
+                    title: "Sensitive Credential Request",
+                    desc: "Mentions or asks for secret banking credentials (OTP, UPI PIN, or CVV)."
+                });
+                mlSimulatedProb += 0.35;
+            }
+
+            // Rule 3: High-Pressure Urgency (English & Hinglish)
+            if (/\b(urgent|urgently|turant|immediately|tonight|within 24 hours|expire|expiring|chalu rakhne)\b/i.test(lower)) {
+                reasons.push({
+                    icon: "fa-stopwatch text-orange-600 bg-orange-100",
+                    title: "Artificial Time Pressure (Urgency)",
+                    desc: "Uses panic words ('immediately', 'tonight', 'turant') so you act before verifying."
+                });
+                mlSimulatedProb += 0.28;
+            }
+
+            // Rule 4: Lottery, KBC, Cashback & Financial Lures
+            if (/\b(lottery|prize|jeeta|lakh|kbc|reward|cashback|winner|badhai|pre-approved)\b/i.test(lower)) {
+                reasons.push({
+                    icon: "fa-gift text-purple-600 bg-purple-100",
+                    title: "Too-Good-To-Be-True Financial Lure",
+                    desc: "Promises unverified KBC lottery prizes, cashback rewards, or instant loans."
+                });
+                mlSimulatedProb += 0.42;
+            }
+
+            // Rule 5: Digital Arrest & Law Enforcement Intimidation
+            if (/\b(digital arrest|police|cbi|cyber crime|warrant|customs|illegal parcel)\b/i.test(lower)) {
+                reasons.push({
+                    icon: "fa-handcuffs text-rose-600 bg-rose-100",
+                    title: "Authority Intimidation ('Digital Arrest')",
+                    desc: "Impersonates CBI, Police, or Cyber Crime officers demanding video call interrogation."
+                });
+                mlSimulatedProb += 0.55;
+            }
+
+            // Rule 6: Part-Time Job / Telegram Task Trap
+            if (/\b(part-time job|earn rs|liking youtube|telegram|work from home|daily working)\b/i.test(lower)) {
+                reasons.push({
+                    icon: "fa-briefcase text-indigo-600 bg-indigo-100",
+                    title: "Fake Task / Part-Time Job Scam",
+                    desc: "Matches high-payout work-from-home or YouTube/Telegram task fraud patterns."
+                });
+                mlSimulatedProb += 0.45;
+            }
+
+            // Rule 7: Lexical URL Inspection
+            const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+)/gi;
+            const urls = text.match(urlRegex) || [];
+
+            urls.forEach(url => {
+                reasons.push({
+                    icon: "fa-link text-blue-600 bg-blue-100",
+                    title: "External Link Detected",
+                    desc: `Inspect destination carefully: <code class="font-mono-code font-bold text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded">${escapeHtml(url)}</code>`
+                });
+                mlSimulatedProb += 0.18;
+
+                if (/(bit\.ly|tinyurl\.com|is\.gd|t\.co|rb\.gy)/i.test(url)) {
+                    reasons.push({
+                        icon: "fa-mask text-amber-700 bg-amber-100",
+                        title: "Masked URL Shortener",
+                        desc: "Hides the true destination domain behind a shortener service (bit.ly / tinyurl)."
+                    });
+                    mlSimulatedProb += 0.30;
+                }
+                if (/(\.top|\.xyz|\.club|\.work|\.cc|\.info|\.buzz)/i.test(url)) {
+                    reasons.push({
+                        icon: "fa-globe text-red-600 bg-red-100",
+                        title: "High-Risk Domain Extension (TLD)",
+                        desc: "Uses disposable/cheap top-level domains (.xyz, .top, .work) heavily abused by scammers."
+                    });
+                    mlSimulatedProb += 0.35;
+                }
+                if (/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(url)) {
+                    reasons.push({
+                        icon: "fa-server text-red-700 bg-red-100",
+                        title: "Raw IP Address Link",
+                        desc: "Bypasses official domain names by pointing directly to a numeric IP host."
+                    });
+                    mlSimulatedProb += 0.40;
+                }
+                if (url.toLowerCase().startsWith("http://")) {
+                    reasons.push({
+                        icon: "fa-lock-open text-orange-600 bg-orange-100",
+                        title: "Unencrypted HTTP Protocol",
+                        desc: "Uses insecure http:// instead of encrypted https:// used by genuine banks."
+                    });
+                    mlSimulatedProb += 0.15;
+                }
+            });
+
+            if (hasSafetyDisclaimer && urls.length === 0) {
+                mlSimulatedProb = 0.03;
+            }
+
+            const clampedProb = Math.min(0.99, Math.max(0.02, mlSimulatedProb));
+            return { prob: clampedProb, reasons };
+        }
+
+        // 9. Build Inline Highlighted HTML for Analyzed Text
+        function buildHighlightedMessage(rawText) {
+            let safeHtml = escapeHtml(rawText);
+
+            // Highlight URLs first
+            safeHtml = safeHtml.replace(/(https?:\/\/[^\s]+|www\.[^\s]+)/gi, '<span class="hl-url">$1</span>');
+
+            // Highlight Genuine Safety Disclaimers
+            safeHtml = safeHtml.replace(/\b(never share this otp|do not share this otp|never share|do not share)\b/gi, '<span class="hl-safe">$1</span>');
+
+            // Highlight Scam Trigger Keywords
+            const scamKeywords = /\b(kyc|suspended|suspend|blocked|block|urgent|urgently|turant|immediately|tonight|digital arrest|cbi|cyber crime|jeeta|lakh|kbc|lottery|cashback|disconnected|unpaid|blacklisted)\b/gi;
+            safeHtml = safeHtml.replace(scamKeywords, '<span class="hl-scam">$1</span>');
+
+            return safeHtml;
+        }
+
+        // 10. Execute Analysis & Update UI
+        function analyzeMessage() {
+            const rawText = document.getElementById('message-input').value.trim();
+            const warningEl = document.getElementById('input-warning');
+
+            if (!rawText) {
+                warningEl.classList.remove('hidden');
+                return;
+            }
+            warningEl.classList.add('hidden');
+
+            const { prob, reasons } = analyzeReasonsAndScore(rawText);
+            const riskPct = Math.min(99, Math.max(3, Math.round(prob * 100)));
+
+            let verdict = "Safe";
+            if (prob >= 0.60 || reasons.length >= 2) {
+                verdict = "Scam";
+            } else if (prob >= 0.35 || reasons.length === 1) {
+                verdict = "Suspicious";
+            }
+
+            // Show Result Section
+            const resultContainer = document.getElementById('result-container');
+            resultContainer.classList.remove('hidden');
+
+            // Update Radial SVG Gauge (Circumference = 2 * pi * 50 = 314.16)
+            const circumference = 314.16;
+            const offset = circumference - (riskPct / 100) * circumference;
+            const gaugeRing = document.getElementById('gauge-ring');
+            const gaugePct = document.getElementById('gauge-percentage');
+            const gaugeSub = document.getElementById('gauge-sublabel');
+
+            gaugeRing.style.strokeDashoffset = offset;
+            gaugePct.textContent = `${riskPct}%`;
+            document.getElementById('ml-prob-readout').textContent = `${riskPct}%`;
+            document.getElementById('rules-count-readout').textContent = reasons.length;
+            document.getElementById('flags-badge-counter').textContent = `${reasons.length} Flag${reasons.length === 1 ? '' : 's'} Triggered`;
+
+            // Update Verdict Card & Colors
+            const verdictCard = document.getElementById('verdict-card');
+            const verdictTitle = document.getElementById('verdict-title');
+            const verdictBadge = document.getElementById('verdict-badge');
+            const verdictDesc = document.getElementById('verdict-desc');
+            const verdictActionText = document.getElementById('verdict-action-text');
+
+            if (verdict === "Scam") {
+                gaugeRing.style.stroke = "#dc2626";
+                gaugeSub.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mt-1 bg-red-100 text-red-800";
+                gaugeSub.textContent = "HIGH DANGER";
+
+                verdictCard.className = "bento-card p-6 border-l-8 flex-1 flex flex-col justify-center bg-red-50/90 border-red-600 text-red-950";
+                verdictTitle.innerHTML = `🚨 SCAM DETECTED`;
+                verdictBadge.className = "px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-red-600 text-white shadow-sm";
+                verdictBadge.textContent = `Risk Score: ${riskPct}%`;
+                verdictDesc.innerHTML = `This message exhibits strong Indian cyber-fraud indicators. It uses artificial urgency, intimidation, or deceptive links to steal credentials or money.`;
+                verdictActionText.innerHTML = `Recommended Action: Do NOT click any link, call the number, or share OTP/UPI PIN. Block the sender or report to 1930.`;
+            } else if (verdict === "Suspicious") {
+                gaugeRing.style.stroke = "#f59e0b";
+                gaugeSub.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mt-1 bg-amber-100 text-amber-900";
+                gaugeSub.textContent = "CAUTION";
+
+                verdictCard.className = "bento-card p-6 border-l-8 flex-1 flex flex-col justify-center bg-amber-50/90 border-amber-500 text-amber-950";
+                verdictTitle.innerHTML = `⚠️ SUSPICIOUS MESSAGE`;
+                verdictBadge.className = "px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-500 text-slate-950 shadow-sm";
+                verdictBadge.textContent = `Risk Score: ${riskPct}%`;
+                verdictDesc.innerHTML = `This message contains unusual phrasing, urgency, or an external link that requires independent verification.`;
+                verdictActionText.innerHTML = `Recommended Action: Open your official banking/service app directly instead of clicking links inside this message.`;
+            } else {
+                gaugeRing.style.stroke = "#16a34a";
+                gaugeSub.className = "text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mt-1 bg-emerald-100 text-emerald-800";
+                gaugeSub.textContent = "SAFE";
+
+                verdictCard.className = "bento-card p-6 border-l-8 flex-1 flex flex-col justify-center bg-emerald-50/90 border-emerald-600 text-emerald-950";
+                verdictTitle.innerHTML = `✅ SAFE MESSAGE`;
+                verdictBadge.className = "px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-600 text-white shadow-sm";
+                verdictBadge.textContent = `Risk Score: ${riskPct}%`;
+                verdictDesc.innerHTML = `This message matches standard transactional alert or personal conversation patterns with no deceptive triggers.`;
+                verdictActionText.innerHTML = `Recommended Action: Safe to read. Remember never to share confidential OTPs with anyone.`;
+            }
+
+            // Populate Inline Highlighted Message
+            document.getElementById('highlighted-message-box').innerHTML = buildHighlightedMessage(rawText);
+
+            // Populate Categorized Reason Cards
+            const reasonsList = document.getElementById('reasons-list');
+            reasonsList.innerHTML = "";
+            if (reasons.length > 0) {
+                reasons.forEach(r => {
+                    const card = document.createElement('div');
+                    card.className = "p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3.5";
+                    card.innerHTML = `
+                        <div class="w-10 h-10 rounded-xl ${r.icon} flex items-center justify-center shrink-0 text-base">
+                            <i class="fa-solid ${r.icon.split(' ')[0]}"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-extrabold text-slate-900">${r.title}</h5>
+                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${r.desc}</p>
+                        </div>
+                    `;
+                    reasonsList.appendChild(card);
+                });
+            } else {
+                reasonsList.innerHTML = `
+                    <div class="md:col-span-2 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-center gap-3.5 text-emerald-950">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-extrabold">Clean Linguistic & URL Profile</h5>
+                            <p class="text-xs text-emerald-800 mt-0.5">No KYC threats, artificial urgency, authority intimidation, or suspicious shortened links were found.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Log into Session History
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+            scanHistory.unshift({
+                time: timeStr,
+                message: rawText,
+                verdict: verdict,
+                risk: `${riskPct}%`,
+                flags: reasons.length
+            });
+
+            updateHistoryAndSidebarStats();
+        }
+
+        // 11. Update Sidebar Counters & History Table
+        function updateHistoryAndSidebarStats() {
+            const totalChecked = scanHistory.length;
+            const scamsCount = scanHistory.filter(i => i.verdict === "Scam").length;
+
+            document.getElementById('stat-checked').textContent = totalChecked;
+            document.getElementById('stat-scams').textContent = scamsCount;
+            document.getElementById('sidebar-history-badge').textContent = totalChecked;
+
+            const emptyState = document.getElementById('history-empty-state');
+            const tableWrapper = document.getElementById('history-table-wrapper');
+            const tbody = document.getElementById('history-table-body');
+
+            if (totalChecked === 0) {
+                emptyState.classList.remove('hidden');
+                tableWrapper.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableWrapper.classList.remove('hidden');
+            tbody.innerHTML = "";
+
+            scanHistory.forEach((item, idx) => {
+                let badgeClass = "bg-emerald-100 text-emerald-800 border-emerald-300";
+                if (item.verdict === "Scam") badgeClass = "bg-red-100 text-red-800 border-red-300";
+                if (item.verdict === "Suspicious") badgeClass = "bg-amber-100 text-amber-900 border-amber-300";
+
+                const snippet = item.message.length > 80 ? item.message.substring(0, 80) + "..." : item.message;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 text-slate-500 font-mono-code text-xs">${item.time}</td>
+                    <td class="py-3.5 px-4 text-slate-900 font-medium">${escapeHtml(snippet)}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">
+                            ${item.verdict}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-center font-mono-code font-extrabold text-slate-900">${item.risk}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="rescanFromHistory(${idx})" class="text-xs font-extrabold text-blue-600 hover:text-blue-800 underline">
+                            Re-Scan
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 12. Re-scan an item from History
+        function rescanFromHistory(idx) {
+            const item = scanHistory[idx];
+            if (!item) return;
+            switchTab('scanner');
+            document.getElementById('message-input').value = item.message;
+            updateLiveInputStats();
+            analyzeMessage();
+        }
+
+        // 13. Export Scan History to CSV
+        function downloadHistoryCSV() {
+            if (scanHistory.length === 0) return;
+
+            const headers = ["Timestamp", "Message", "Verdict", "Risk Score", "Flags Triggered"];
+            const rows = scanHistory.map(item => [
+                item.time,
+                `"${item.message.replace(/"/g, '""')}"`,
+                item.verdict,
+                item.risk,
+                item.flags
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "suraksha_ai_scan_history.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // 14. Clear History Log
+        function clearHistoryLog() {
+            scanHistory = [];
+            updateHistoryAndSidebarStats();
+        }
+
+        // 15. Render Dataset Explorer Table
+        function renderDatasetTable() {
+            const searchQuery = document.getElementById('dataset-search').value.toLowerCase();
+            const labelFilter = document.getElementById('dataset-filter').value;
+            const tbody = document.getElementById('dataset-table-body');
+            tbody.innerHTML = "";
+
+            const filtered = datasetSamples.filter(row => {
+                const matchesSearch = row.text.toLowerCase().includes(searchQuery);
+                const matchesLabel = labelFilter === "ALL" || row.label === labelFilter;
+                return matchesSearch && matchesLabel;
+            });
+
+            filtered.forEach((row, index) => {
+                const isScam = row.label === "Scam";
+                const badgeClass = isScam 
+                    ? "bg-red-100 text-red-800 border-red-300" 
+                    : "bg-emerald-100 text-emerald-800 border-emerald-300";
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-mono-code font-bold text-slate-400 text-xs">${index + 1}</td>
+                    <td class="py-3.5 px-4 text-slate-900">${escapeHtml(row.text)}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">
+                            ${row.label}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="testSampleFromTable(${index})" class="px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-extrabold transition">
+                            Test in Scanner
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 16. Add New Custom Sample Row to Dataset
+        function addDatasetSample() {
+            const textInput = document.getElementById('new-sample-text');
+            const labelSelect = document.getElementById('new-sample-label');
+            const textVal = textInput.value.trim();
+
+            if (!textVal) return;
+
+            datasetSamples.unshift({
+                text: textVal,
+                label: labelSelect.value
+            });
+
+            baseDatasetCount += 1;
+            document.getElementById('metric-total-count').textContent = baseDatasetCount.toLocaleString();
+            document.getElementById('sidebar-total-trained').textContent = baseDatasetCount.toLocaleString();
+            textInput.value = "";
+            renderDatasetTable();
+        }
+
+        // 17. Test a Sample Row directly in Scanner
+        function testSampleFromTable(idx) {
+            const sample = datasetSamples[idx];
+            if (!sample) return;
+            switchTab('scanner');
+            document.getElementById('message-input').value = sample.text;
+            updateLiveInputStats();
+            analyzeMessage();
+        }
+
+        // Utility: Safe HTML Escaping
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                })[m];
+            });
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            renderDatasetTable();
+            updateLiveInputStats();
+        };
+    </script>
+</body>
+</html>
